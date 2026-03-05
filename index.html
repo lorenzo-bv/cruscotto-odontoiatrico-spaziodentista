@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cruscotto Gestionale — Studio Odontoiatrico</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f8;
+  --bg2: #e8eef5;
+  --surface: #ffffff;
+  --surface2: #f5f8fc;
+  --border: #dce6f0;
+  --border2: #c8d8ea;
+  --teal: #2a9d8f;
+  --teal-light: #e0f2f0;
+  --teal-mid: #b2ddd9;
+  --teal-dark: #1f7a6e;
+  --blue: #4a90c4;
+  --blue-light: #e3f0fa;
+  --sky: #56b4d3;
+  --sky-light: #e2f4f9;
+  --green: #52b788;
+  --green-light: #e0f5eb;
+  --amber: #e9a84c;
+  --amber-light: #fdf3e3;
+  --red: #e07070;
+  --red-light: #fdeaea;
+  --text: #1a2e3d;
+  --text2: #4a6278;
+  --text3: #8aa4b8;
+  --shadow: 0 2px 12px rgba(42,100,140,0.08);
+  --shadow-md: 0 4px 24px rgba(42,100,140,0.12);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 400; min-height: 100vh; }
+
+/* ── HEADER ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 36px;
+  height: 66px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow);
+}
+.logo-wrap { display: flex; align-items: center; gap: 12px; }
+.logo-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: white;
+}
+.logo-text { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); }
+.logo-sub { font-size: 12px; color: var(--text3); font-weight: 400; margin-top: 1px; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.period-wrap { display: flex; align-items: center; gap: 8px; }
+.period-lbl { font-size: 12px; color: var(--text3); }
+.period-input {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 6px 12px;
+  color: var(--text); font-family: 'Outfit', sans-serif; font-size: 13px;
+  outline: none; width: 140px; transition: border-color 0.2s;
+}
+.period-input:focus { border-color: var(--teal); }
+.save-btn {
+  background: var(--teal-light); border: 1.5px solid var(--teal-mid);
+  color: var(--teal-dark); font-family: 'Outfit', sans-serif; font-size: 12px;
+  font-weight: 600; padding: 8px 18px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em;
+}
+.save-btn:hover { background: var(--teal); color: white; border-color: var(--teal); }
+
+/* ── NAV ── */
+nav {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 0 36px; display: flex; gap: 4px;
+}
+.nav-tab {
+  padding: 14px 20px; font-size: 13px; font-weight: 500;
+  color: var(--text3); cursor: pointer; border-bottom: 3px solid transparent;
+  transition: all 0.2s; user-select: none; letter-spacing: 0.01em;
+}
+.nav-tab:hover { color: var(--teal); }
+.nav-tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+/* ── MAIN ── */
+main { padding: 28px 36px; }
+.section { display: none; }
+.section.active { display: block; }
+.section-title { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.section-sub { font-size: 13px; color: var(--text3); margin-bottom: 24px; }
+
+/* ── KPI CARDS ── */
+.kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--surface); border-radius: var(--radius); padding: 20px 22px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.kpi-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 12px;
+}
+.kpi-icon.teal { background: var(--teal-light); }
+.kpi-icon.blue { background: var(--blue-light); }
+.kpi-icon.green { background: var(--green-light); }
+.kpi-icon.amber { background: var(--amber-light); }
+.kpi-icon.red { background: var(--red-light); }
+.kpi-icon.sky { background: var(--sky-light); }
+.kpi-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+.kpi-val { font-family: 'Nunito', sans-serif; font-size: 28px; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 8px; }
+.kpi-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px;
+}
+.kpi-badge.up { background: var(--green-light); color: var(--green); }
+.kpi-badge.down { background: var(--red-light); color: var(--red); }
+.kpi-badge.neutral { background: var(--teal-light); color: var(--teal); }
+
+/* ── PANELS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.grid-3-1 { display: grid; grid-template-columns: 5fr 3fr; gap: 14px; margin-bottom: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.panel {
+  background: var(--surface); border-radius: var(--radius);
+  box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; margin-bottom: 14px;
+}
+.panel-header {
+  padding: 16px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2);
+}
+.panel-title { font-size: 13px; font-weight: 600; color: var(--text2); letter-spacing: 0.01em; }
+.panel-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+  background: var(--teal-light); color: var(--teal); border: 1px solid var(--teal-mid);
+}
+.panel-body { padding: 20px 22px; }
+
+/* ── EDITABLE ── */
+[contenteditable="true"] {
+  border-radius: 4px; padding: 2px 6px; margin: -2px -6px;
+  background: rgba(42,157,143,0.07);
+  outline: 1.5px dashed var(--teal-mid);
+  cursor: text; transition: background 0.15s;
+  min-width: 20px; display: inline-block;
+}
+[contenteditable="true"]:focus {
+  outline: 2px solid var(--teal);
+  background: rgba(42,157,143,0.12);
+}
+[contenteditable="true"]:hover { background: rgba(42,157,143,0.1); }
+
+/* ── BAR CHART ── */
+.bar-chart { display: flex; flex-direction: column; gap: 14px; }
+.bar-row { display: flex; align-items: center; gap: 12px; }
+.bar-label { font-size: 12px; color: var(--text2); width: 150px; flex-shrink: 0; font-weight: 500; }
+.bar-track { flex: 1; height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.7s cubic-bezier(.4,0,.2,1); }
+.bar-val { font-size: 12px; font-weight: 600; color: var(--text2); width: 80px; text-align: right; flex-shrink: 0; }
+.bar-pct { font-size: 11px; color: var(--text3); width: 36px; text-align: right; flex-shrink: 0; }
+
+/* ── TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text3); padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--border); background: var(--surface2); }
+.data-table td { padding: 12px 14px; font-size: 13px; color: var(--text); border-bottom: 1px solid var(--border); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td { background: var(--surface2); }
+
+/* ── CE ROWS ── */
+.ce-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+.ce-row:last-of-type { border-bottom: none; }
+.ce-row.subtotal { border-top: 2px solid var(--border2); margin-top: 4px; padding-top: 14px; border-bottom: none; }
+.ce-key { font-size: 13px; color: var(--text2); flex: 1; }
+.ce-val { font-size: 13px; font-weight: 600; text-align: right; min-width: 100px; }
+.ce-row.subtotal .ce-key { font-size: 14px; font-weight: 700; color: var(--text); }
+.ce-row.subtotal .ce-val { font-size: 16px; font-family: 'Nunito', sans-serif; }
+.pos { color: var(--teal-dark); }
+.neg { color: var(--red); }
+
+/* ── CF ITEMS ── */
+.cf-list { display: flex; flex-direction: column; gap: 8px; }
+.cf-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); transition: border-color 0.2s; }
+.cf-item:hover { border-color: var(--border2); }
+.cf-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cf-name { flex: 1; font-size: 13px; color: var(--text2); font-weight: 500; }
+.cf-date { font-size: 11px; color: var(--text3); width: 70px; }
+.cf-amount { font-size: 13px; font-weight: 700; width: 100px; text-align: right; }
+
+/* ── SPARKLINE ── */
+.sparkline-wrap { padding: 8px 0 4px; }
+.spark-bars { display: flex; align-items: flex-end; gap: 5px; height: 64px; }
+.spark-bar { flex: 1; border-radius: 3px 3px 0 0; background: var(--teal-light); border: 1px solid var(--teal-mid); transition: all 0.2s; min-height: 4px; cursor: pointer; position: relative; }
+.spark-bar:hover { background: var(--teal); }
+.spark-bar.hi { background: var(--teal); }
+.spark-bar .spark-tip { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--text); color: white; font-size: 10px; padding: 3px 7px; border-radius: 4px; white-space: nowrap; z-index: 10; font-family: 'Outfit', sans-serif; }
+.spark-bar:hover .spark-tip { display: block; }
+.spark-months { display: flex; gap: 5px; margin-top: 6px; }
+.spark-m { flex: 1; font-size: 9px; text-align: center; color: var(--text3); font-weight: 600; letter-spacing: 0.05em; }
+
+/* ── SIMULATORE ── */
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sim-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-label { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text3); }
+.field-input {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 9px 12px;
+  color: var(--text); font-family: 'Outfit', sans-serif; font-size: 13px;
+  outline: none; transition: border-color 0.2s; width: 100%;
+}
+.field-input:focus { border-color: var(--teal); }
+select.field-input { cursor: pointer; }
+.calc-btn {
+  width: 100%; background: linear-gradient(135deg, var(--teal), var(--sky));
+  border: none; color: white; font-family: 'Outfit', sans-serif; font-size: 14px;
+  font-weight: 600; padding: 13px; border-radius: var(--radius-sm); cursor: pointer;
+  transition: all 0.2s; letter-spacing: 0.03em; box-shadow: 0 4px 14px rgba(42,157,143,0.3);
+}
+.calc-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(42,157,143,0.4); }
+
+/* ── SIM RESULTS ── */
+.sim-result-card {
+  border-radius: var(--radius); padding: 18px 20px;
+  margin-bottom: 10px; border: 1px solid var(--border);
+}
+.sim-result-card.primary { background: linear-gradient(135deg, var(--teal-light), var(--sky-light)); border-color: var(--teal-mid); }
+.sim-metric-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.sim-metric-row:last-child { border-bottom: none; }
+.sim-metric-key { font-size: 13px; color: var(--text2); }
+.sim-metric-val { font-size: 13px; font-weight: 700; }
+.sim-big { font-family: 'Nunito', sans-serif; font-size: 32px; font-weight: 800; color: var(--teal-dark); }
+.sim-big-label { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* Donut chart */
+.donut-wrap { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 10px 0; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text2); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── ADD/DEL ── */
+.add-btn {
+  width: 100%; margin-top: 10px; background: transparent;
+  border: 1.5px dashed var(--border2); color: var(--text3);
+  font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600;
+  padding: 8px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;
+}
+.add-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+.del-btn {
+  width: 22px; height: 22px; border-radius: 6px; background: var(--red-light);
+  border: 1px solid #f5c0c0; color: var(--red); font-size: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: all 0.2s; line-height: 1;
+}
+.del-btn:hover { background: var(--red); color: white; }
+
+/* ── RING ── */
+.ring-wrap { display: flex; justify-content: center; gap: 28px; padding: 12px 0; }
+.ring-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ring-svg { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--bg2); stroke-width: 7; }
+.ring-fill { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(.4,0,.2,1); }
+.ring-val { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--text); }
+.ring-desc { font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: 0.05em; }
+
+/* ── DIVIDER ── */
+.div { height: 1px; background: var(--border); margin: 14px 0; }
+
+/* ── INNER TABS ── */
+.inner-tabs { display: flex; gap: 4px; margin-bottom: 16px; background: var(--surface2); padding: 4px; border-radius: 10px; width: fit-content; border: 1px solid var(--border); }
+.inner-tab { padding: 7px 16px; font-size: 12px; font-weight: 600; color: var(--text3); cursor: pointer; border-radius: 7px; transition: all 0.2s; }
+.inner-tab.active { background: var(--teal); color: white; }
+.inner-panel { display: none; }
+.inner-panel.active { display: block; }
+
+/* ── DISCLAIMER ── */
+.disclaimer { margin-top: 20px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 11px; color: var(--text3); line-height: 1.6; background: var(--surface2); }
+
+/* ── ANIM ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.section.active > * { animation: fadeUp 0.35s ease both; }
+.section.active .kpi-card:nth-child(2) { animation-delay:.05s; }
+.section.active .kpi-card:nth-child(3) { animation-delay:.1s; }
+.section.active .kpi-card:nth-child(4) { animation-delay:.15s; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal-mid); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">🦷</div>
+    <div>
+      <div class="logo-text">Studio Odontoiatrico</div>
+      <div class="logo-sub">Cruscotto Gestionale</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="period-wrap">
+      <span class="period-lbl">Periodo</span>
+      <input class="period-input" id="periodoInput" value="Dicembre 2024">
+    </div>
+    <button class="save-btn" onclick="salva()">↓ Salva copia</button>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-tab active" onclick="showSection('produzione',this)">📊 Produzione</div>
+  <div class="nav-tab" onclick="showSection('costi',this)">💰 Costi & Margini</div>
+  <div class="nav-tab" onclick="showSection('cashflow',this)">💧 Flusso di Cassa</div>
+  <div class="nav-tab" onclick="showSection('fiscale',this)">📋 Fiscale</div>
+  <div class="nav-tab" onclick="showSection('simulatore',this)">🔮 Simulatore</div>
+</nav>
+
+<main>
+
+<!-- ═══════════ PRODUZIONE ═══════════ -->
+<div id="produzione" class="section active">
+  <div class="section-title">Produzione Studio</div>
+  <div class="section-sub">Clicca su qualsiasi valore per modificarlo — le variazioni vengono aggiornate in tempo reale</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon teal">💶</div>
+      <div class="kpi-label">Fatturato Mese</div>
+      <div class="kpi-val">€ <span contenteditable="true" id="kpi_fatturato" oninput="onKpiChange()">48.200</span></div>
+      <span class="kpi-badge up">↑ <span contenteditable="true" id="kpi_fat_delta">+8.4%</span> vs prec.</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon blue">👥</div>
+      <div class="kpi-label">Pazienti Attivi</div>
+      <div class="kpi-val"><span contenteditable="true" id="kpi_pazienti">312</span></div>
+      <span class="kpi-badge up">↑ <span contenteditable="true" id="kpi_paz_delta">+14</span> nuovi</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon sky">🎯</div>
+      <div class="kpi-label">Ticket Medio</div>
+      <div class="kpi-val">€ <span contenteditable="true" id="kpi_ticket">154</span></div>
+      <span class="kpi-badge up">↑ <span contenteditable="true" id="kpi_tick_delta">+3.2%</span> YoY</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon green">📅</div>
+      <div class="kpi-label">Riempimento Agenda</div>
+      <div class="kpi-val"><span contenteditable="true" id="kpi_riemp" oninput="updateRings()">78</span>%</div>
+      <span class="kpi-badge neutral">Target <span contenteditable="true" id="kpi_target">85</span>%</span>
+    </div>
+  </div>
+
+  <div class="grid-3-1">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Fatturato per Branca</span>
+        <span class="panel-badge" id="lbl_mese">Dicembre 2024</span>
+      </div>
+      <div class="panel-body">
+        <div class="bar-chart" id="branche-chart"></div>
+        <button class="add-btn" onclick="addBranca()">+ Aggiungi branca</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Utilizzo Poltrone</span></div>
+      <div class="panel-body">
+        <div class="ring-wrap" id="ring-wrap"></div>
+        <div class="div"></div>
+        <div class="ce-row">
+          <span class="ce-key">Ore lavorate / settimana</span>
+          <span class="ce-val"><span contenteditable="true">38h</span></span>
+        </div>
+        <div class="ce-row">
+          <span class="ce-key">Appuntamenti mancati</span>
+          <span class="ce-val neg"><span contenteditable="true">8 (5.1%)</span></span>
+        </div>
+        <div class="ce-row">
+          <span class="ce-key">Valore medio / ora</span>
+          <span class="ce-val pos">€ <span contenteditable="true">142</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header"><span class="panel-title">Andamento Fatturato — Ultimi 12 mesi</span></div>
+    <div class="panel-body">
+      <div class="sparkline-wrap">
+        <div class="spark-bars" id="sparkBars"></div>
+        <div class="spark-months" id="sparkMonths"></div>
+      </div>
+      <div class="div"></div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px" id="sparkInputs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ COSTI ═══════════ -->
+<div id="costi" class="section">
+  <div class="section-title">Costi & Margini</div>
+  <div class="section-sub">Modifica i valori direttamente — i totali si aggiornano in automatico</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon teal">📈</div>
+      <div class="kpi-label">Margine Lordo</div>
+      <div class="kpi-val">€ <span id="kpi_margine">29.800</span></div>
+      <span class="kpi-badge up" id="kpi_margine_pct">61.8% ricavi</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon green">⚡</div>
+      <div class="kpi-label">EBITDA</div>
+      <div class="kpi-val">€ <span id="kpi_ebitda">18.400</span></div>
+      <span class="kpi-badge up" id="kpi_ebitda_pct">38.2% ricavi</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon amber">👤</div>
+      <div class="kpi-label">Costo Personale</div>
+      <div class="kpi-val">€ <span id="kpi_per_kpi">12.600</span></div>
+      <span class="kpi-badge neutral" id="kpi_per_pct">26.1% ricavi</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon sky">🔬</div>
+      <div class="kpi-label">Costo Materiali</div>
+      <div class="kpi-val">€ <span id="kpi_mat_kpi">5.800</span></div>
+      <span class="kpi-badge neutral" id="kpi_mat_pct">12.0% ricavi</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Conto Economico</span><span class="panel-badge">Editabile</span></div>
+      <div class="panel-body">
+        <div id="ce-rows"></div>
+        <button class="add-btn" onclick="addCERow()">+ Aggiungi voce</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Incidenza Costi sui Ricavi</span></div>
+      <div class="panel-body">
+        <div class="bar-chart" id="costi-bars"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CASHFLOW ═══════════ -->
+<div id="cashflow" class="section">
+  <div class="section-title">Flusso di Cassa</div>
+  <div class="section-sub">Modifica importi, descrizioni e date — i totali si aggiornano in automatico</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon green">🏦</div>
+      <div class="kpi-label">Saldo Attuale</div>
+      <div class="kpi-val">€ <span contenteditable="true" id="cf_saldo">34.600</span></div>
+      <span class="kpi-badge neutral">Conto corrente</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon teal">⬇</div>
+      <div class="kpi-label">Incassi Previsti 30gg</div>
+      <div class="kpi-val">€ <span id="cf_inc_tot">41.200</span></div>
+      <span class="kpi-badge up">Entrate attese</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon red">⬆</div>
+      <div class="kpi-label">Uscite Programmate 30gg</div>
+      <div class="kpi-val">€ <span id="cf_usc_tot">28.900</span></div>
+      <span class="kpi-badge neutral">Uscite certe</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon sky">💧</div>
+      <div class="kpi-label">Saldo Netto 30gg</div>
+      <div class="kpi-val">€ <span id="cf_netto">12.300</span></div>
+      <span class="kpi-badge up" id="cf_netto_badge">Flusso positivo</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Uscite Pianificate</span></div>
+      <div class="panel-body">
+        <div class="cf-list" id="uscite-list"></div>
+        <button class="add-btn" onclick="addCF('uscite')">+ Aggiungi uscita</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Incassi Attesi</span></div>
+      <div class="panel-body">
+        <div class="cf-list" id="incassi-list"></div>
+        <button class="add-btn" onclick="addCF('incassi')">+ Aggiungi incasso</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FISCALE ═══════════ -->
+<div id="fiscale" class="section">
+  <div class="section-title">Area Fiscale</div>
+  <div class="section-sub">Scadenze, deduzioni e ottimizzazione del carico fiscale</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon red">📊</div>
+      <div class="kpi-label">IRPEF Stimata Anno</div>
+      <div class="kpi-val">€ <span contenteditable="true">62.400</span></div>
+      <span class="kpi-badge neutral"><span contenteditable="true">Aliq. eff. 38%</span></span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon amber">✅</div>
+      <div class="kpi-label">Acconto Versato</div>
+      <div class="kpi-val">€ <span contenteditable="true">48.200</span></div>
+      <span class="kpi-badge up"><span contenteditable="true">Novembre 2024</span></span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon blue">📅</div>
+      <div class="kpi-label">Saldo da Versare</div>
+      <div class="kpi-val">€ <span contenteditable="true">14.200</span></div>
+      <span class="kpi-badge neutral"><span contenteditable="true">Giugno 2025</span></span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon green">🏥</div>
+      <div class="kpi-label">Contributi ENPAM</div>
+      <div class="kpi-val">€ <span contenteditable="true">18.800</span></div>
+      <span class="kpi-badge neutral">Anno corrente</span>
+    </div>
+  </div>
+
+  <div class="inner-tabs">
+    <div class="inner-tab active" onclick="showInner('tab-scad',this)">Scadenze</div>
+    <div class="inner-tab" onclick="showInner('tab-ded',this)">Deduzioni</div>
+  </div>
+
+  <div id="tab-scad" class="inner-panel active">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Calendario Scadenze Fiscali</span></div>
+      <div class="panel-body">
+        <table class="data-table">
+          <thead><tr><th>Data</th><th>Adempimento</th><th>Importo</th><th>Tipo</th><th></th></tr></thead>
+          <tbody id="scad-tbody">
+            <tr><td contenteditable="true">16 gen 2025</td><td contenteditable="true">Versamento ritenute dic. 2024</td><td contenteditable="true">€ 2.100</td><td contenteditable="true">F24</td><td><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td></tr>
+            <tr><td contenteditable="true">27 gen 2025</td><td contenteditable="true">IVA — liquidazione dic. 2024</td><td contenteditable="true">€ 4.800</td><td contenteditable="true">F24</td><td><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td></tr>
+            <tr><td contenteditable="true">16 feb 2025</td><td contenteditable="true">Versamento ritenute gen. 2025</td><td contenteditable="true">€ 2.100</td><td contenteditable="true">F24</td><td><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td></tr>
+            <tr><td contenteditable="true">30 giu 2025</td><td contenteditable="true">IRPEF saldo + I acconto</td><td contenteditable="true">€ 22.600</td><td contenteditable="true">F24</td><td><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td></tr>
+            <tr><td contenteditable="true">30 nov 2025</td><td contenteditable="true">IRPEF II acconto</td><td contenteditable="true">€ 52.000</td><td contenteditable="true">F24</td><td><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td></tr>
+          </tbody>
+        </table>
+        <button class="add-btn" onclick="addScadenza()">+ Aggiungi scadenza</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-ded" class="inner-panel">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Deducibilità per Categoria</span></div>
+      <div class="panel-body">
+        <div class="bar-chart" id="ded-chart"></div>
+        <button class="add-btn" onclick="addDeduzione()">+ Aggiungi voce</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SIMULATORE ═══════════ -->
+<div id="simulatore" class="section">
+  <div class="section-title">Simulatore Gestionale</div>
+  <div class="section-sub">Proiezione redditività annua con analisi del carico fiscale</div>
+
+  <div class="sim-grid">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">⚙️ Parametri</span></div>
+      <div class="panel-body">
+        <div class="sim-inputs">
+          <div class="field-group"><label class="field-label">Fatturato annuo €</label><input class="field-input" type="number" id="s_fat" value="580000" oninput="calcola()"></div>
+          <div class="field-group"><label class="field-label">Costo personale €</label><input class="field-input" type="number" id="s_per" value="150000" oninput="calcola()"></div>
+          <div class="field-group"><label class="field-label">Materiali €</label><input class="field-input" type="number" id="s_mat" value="70000" oninput="calcola()"></div>
+          <div class="field-group"><label class="field-label">Affitto + utenze €</label><input class="field-input" type="number" id="s_aff" value="40000" oninput="calcola()"></div>
+          <div class="field-group"><label class="field-label">Altri costi €</label><input class="field-input" type="number" id="s_alt" value="30000" oninput="calcola()"></div>
+          <div class="field-group"><label class="field-label">Ammortamenti €</label><input class="field-input" type="number" id="s_amm" value="28000" oninput="calcola()"></div>
+          <div class="field-group"><label class="field-label">Contributi ENPAM €</label><input class="field-input" type="number" id="s_enp" value="22000" oninput="calcola()"></div>
+          <div class="field-group"><label class="field-label">Regime fiscale</label>
+            <select class="field-input" id="s_reg" onchange="calcola()">
+              <option value="0.43">Professionista — IRPEF 43%</option>
+              <option value="0.38" selected>Professionista — IRPEF 38%</option>
+              <option value="0.35">Professionista — IRPEF 35%</option>
+              <option value="0.24">SRL — IRES 24%</option>
+            </select>
+          </div>
+          <div class="field-group"><label class="field-label">IRAP</label>
+            <select class="field-input" id="s_irap" onchange="calcola()">
+              <option value="0">Non applicabile</option>
+              <option value="3.9" selected>3.9%</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- BIG NUMBER -->
+      <div class="panel sim-result-card primary" id="sim-big-card">
+        <div class="sim-big-label">Reddito netto disponibile</div>
+        <div class="sim-big" id="sim-big">—</div>
+        <div class="div"></div>
+        <div id="sim-metrics"></div>
+      </div>
+
+      <!-- DONUT -->
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Composizione del Fatturato</span></div>
+        <div class="panel-body">
+          <div class="donut-wrap">
+            <svg id="donut-svg" width="140" height="140" viewBox="0 0 140 140"></svg>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="disclaimer">⚠ Strumento indicativo. Non costituisce consulenza professionale. Consultare il proprio commercialista per valutazioni definitive.</div>
+</div>
+
+</main>
+
+<script>
+// ═══ STATE ═══
+let branche = [
+  {label:'Implantologia', val:14800, color:'#2a9d8f'},
+  {label:'Ortodonzia', val:11200, color:'#56b4d3'},
+  {label:'Conservativa', val:8600, color:'#4a90c4'},
+  {label:'Protesi', val:7400, color:'#52b788'},
+  {label:'Igiene / Prev.', val:4200, color:'#8aa4b8'},
+  {label:'Endodonzia', val:2000, color:'#c8d8ea'},
+];
+let ceVoci = [
+  {label:'Ricavi da prestazioni', val:48200, tipo:'ricavo'},
+  {label:'Costo del personale', val:-12600, tipo:'costo'},
+  {label:'Compensi collaboratori', val:-5500, tipo:'costo'},
+  {label:'Materiali di consumo', val:-5800, tipo:'costo'},
+  {label:'Affitti & Utenze', val:-3280, tipo:'costo'},
+  {label:'Altri costi operativi', val:-2620, tipo:'costo'},
+  {label:'Ammortamenti', val:-2400, tipo:'costo'},
+];
+let uscite = [
+  {nome:'Stipendi dipendenti (3)', data:'27 dic', imp:8400, color:'#e07070'},
+  {nome:'F24 — IRPEF ritenute', data:'16 gen', imp:2100, color:'#e07070'},
+  {nome:'Fornitore materiali', data:'31 dic', imp:3200, color:'#e9a84c'},
+  {nome:'Canone leasing riunito', data:'5 gen', imp:1800, color:'#e9a84c'},
+  {nome:'Affitto studio', data:'1 gen', imp:2800, color:'#4a90c4'},
+  {nome:'Contributi ENPAM', data:'20 gen', imp:1600, color:'#a48bc4'},
+];
+let incassi = [
+  {nome:'Rate pazienti in piano', data:'Ricorrente', imp:18400, color:'#52b788'},
+  {nome:'Prestazioni immediate', data:'Continuo', imp:14600, color:'#52b788'},
+  {nome:'Saldo lavori protesici', data:'15 gen', imp:5200, color:'#2a9d8f'},
+  {nome:'Convenzione ASL', data:'20 gen', imp:3000, color:'#56b4d3'},
+];
+let sparkVals = [38400,41200,36800,44600,48200,45800,51200,49600,47800,52400,50200,48200];
+const months = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+let deduzioni = [
+  {label:'Materiali / Laboratorio', pct:100},
+  {label:'Personale dipendente', pct:100},
+  {label:'Affitto studio', pct:100},
+  {label:'Autovettura (uso misto)', pct:20},
+  {label:'Telefono / Connettività', pct:80},
+  {label:'ECM / Formazione', pct:100},
+  {label:'Vitto (trasferte)', pct:75},
+];
+
+// ═══ INIT ═══
+function init() {
+  renderBranche();
+  renderCE();
+  renderCF();
+  renderSparkline();
+  renderDeduzioni();
+  renderRings();
+  calcola();
+  document.getElementById('periodoInput').addEventListener('input', () => {
+    document.getElementById('lbl_mese').textContent = document.getElementById('periodoInput').value;
+  });
+}
+
+// ═══ NAV ═══
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+function showInner(id, el) {
+  el.closest('.section').querySelectorAll('.inner-panel').forEach(p=>p.classList.remove('active'));
+  el.closest('.inner-tabs').querySelectorAll('.inner-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+// ═══ BRANCHE ═══
+function renderBranche() {
+  const c = document.getElementById('branche-chart');
+  c.innerHTML = '';
+  const mx = Math.max(...branche.map(b=>b.val),1);
+  const tot = branche.reduce((s,b)=>s+b.val,0);
+  branche.forEach((b,i) => {
+    const pct = (b.val/mx*100).toFixed(0);
+    const share = tot>0?(b.val/tot*100).toFixed(1):'0.0';
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <span class="bar-label" contenteditable="true" oninput="branche[${i}].label=this.textContent">${b.label}</span>
+      <div class="bar-track"><div class="bar-fill" id="bf${i}" style="width:${pct}%;background:${b.color}"></div></div>
+      <span class="bar-val" contenteditable="true" oninput="updateBranca(${i},this.textContent)">€ ${b.val.toLocaleString('it-IT')}</span>
+      <span class="bar-pct">${share}%</span>
+      <button class="del-btn" onclick="delBranca(${i})">×</button>`;
+    c.appendChild(row);
+  });
+}
+function updateBranca(i, raw) {
+  branche[i].val = parseFloat(raw.replace(/[^\d]/g,''))||0;
+  const mx = Math.max(...branche.map(b=>b.val),1);
+  branche.forEach((b,j)=>{ const el=document.getElementById('bf'+j); if(el) el.style.width=(b.val/mx*100).toFixed(0)+'%'; });
+}
+function delBranca(i) { branche.splice(i,1); renderBranche(); }
+function addBranca() { branche.push({label:'Nuova branca',val:0,color:'#8aa4b8'}); renderBranche(); }
+
+// ═══ RINGS ═══
+function renderRings() {
+  const c = document.getElementById('ring-wrap');
+  c.innerHTML = '';
+  const poltrone = [
+    {id:'ring1',pct:parseInt(document.getElementById('kpi_riemp').textContent)||72,color:'#2a9d8f',label:'Poltrona 1'},
+    {id:'ring2',pct:67,color:'#56b4d3',label:'Poltrona 2'},
+  ];
+  poltrone.forEach(p => {
+    const r = 50, cx=60, cy=60, circ=2*Math.PI*r;
+    const offset = circ - (p.pct/100)*circ;
+    const div = document.createElement('div');
+    div.className = 'ring-item';
+    div.innerHTML = `
+      <svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="${cx}" cy="${cy}" r="${r}"/>
+        <circle class="ring-fill" id="${p.id}" cx="${cx}" cy="${cy}" r="${r}"
+          stroke="${p.color}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
+      </svg>
+      <div class="ring-val" contenteditable="true" oninput="updateRing('${p.id}',this)">${p.pct}%</div>
+      <div class="ring-desc">${p.label}</div>`;
+    c.appendChild(div);
+  });
+}
+function updateRing(id, el) {
+  const pct = parseFloat(el.textContent)||0;
+  const r=50, circ=2*Math.PI*r;
+  const ring = document.getElementById(id);
+  if(ring) ring.style.strokeDashoffset = (circ-(pct/100)*circ).toFixed(2);
+}
+function updateRings() { renderRings(); }
+function onKpiChange() {}
+
+// ═══ SPARKLINE ═══
+function renderSparkline() {
+  const bars = document.getElementById('sparkBars');
+  const monEl = document.getElementById('sparkMonths');
+  const inp = document.getElementById('sparkInputs');
+  bars.innerHTML=''; monEl.innerHTML=''; inp.innerHTML='';
+  const mx = Math.max(...sparkVals,1);
+  sparkVals.forEach((v,i)=>{
+    const pct = (v/mx*100).toFixed(0);
+    const isHi = v===Math.max(...sparkVals);
+    const bar = document.createElement('div');
+    bar.className='spark-bar'+(isHi?' hi':'');
+    bar.style.height=pct+'%';
+    bar.innerHTML=`<div class="spark-tip">€ ${v.toLocaleString('it-IT')}</div>`;
+    bars.appendChild(bar);
+    const m=document.createElement('div'); m.className='spark-m'; m.textContent=months[i]; monEl.appendChild(m);
+    const wrap=document.createElement('div');
+    wrap.innerHTML=`<div style="font-size:10px;color:var(--text3);text-align:center;margin-bottom:3px;font-weight:600">${months[i]}</div>
+      <input style="width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:6px;padding:5px 7px;color:var(--text);font-family:'Outfit',sans-serif;font-size:12px;outline:none;text-align:right;font-weight:600"
+      value="${v}" oninput="sparkVals[${i}]=parseFloat(this.value)||0;renderSparkline()">`;
+    inp.appendChild(wrap);
+  });
+}
+
+// ═══ CONTO ECONOMICO ═══
+function renderCE() {
+  const c = document.getElementById('ce-rows');
+  c.innerHTML='';
+  ceVoci.forEach((v,i)=>{
+    const pos=v.val>=0;
+    const row=document.createElement('div'); row.className='ce-row';
+    row.innerHTML=`
+      <span class="ce-key" contenteditable="true" oninput="ceVoci[${i}].label=this.textContent">${v.label}</span>
+      <span class="ce-val ${pos?'pos':'neg'}" contenteditable="true" oninput="updateCE(${i},this.textContent)">
+        ${pos?'€ '+v.val.toLocaleString('it-IT'):'€ ('+Math.abs(v.val).toLocaleString('it-IT')+')'}
+      </span>
+      <button class="del-btn" onclick="delCE(${i})">×</button>`;
+    c.appendChild(row);
+  });
+  // totali
+  const fat=ceVoci.filter(v=>v.tipo==='ricavo').reduce((s,v)=>s+v.val,0);
+  const cTot=ceVoci.filter(v=>v.tipo==='costo').reduce((s,v)=>s+Math.abs(v.val),0);
+  const ammT=ceVoci.filter(v=>v.tipo==='costo'&&v.label.toLowerCase().includes('amm')).reduce((s,v)=>s+Math.abs(v.val),0);
+  const ebitda=fat-cTot+ammT;
+  const ebit=fat-cTot;
+  const div=document.createElement('div'); div.className='div'; c.appendChild(div);
+  [{k:'EBITDA',v:ebitda},{k:'EBIT',v:ebit}].forEach(r=>{
+    const row=document.createElement('div'); row.className='ce-row subtotal';
+    row.innerHTML=`<span class="ce-key">${r.k}</span><span class="ce-val ${r.v>=0?'pos':'neg'}">€ ${Math.abs(r.v).toLocaleString('it-IT')}</span>`;
+    c.appendChild(row);
+  });
+  // update KPI
+  const per=ceVoci.find(v=>v.label.toLowerCase().includes('person'));
+  const mat=ceVoci.find(v=>v.label.toLowerCase().includes('mater'));
+  const margine=fat-(cTot-ammT);
+  if(fat){
+    document.getElementById('kpi_margine').textContent=margine.toLocaleString('it-IT');
+    document.getElementById('kpi_margine_pct').textContent=(margine/fat*100).toFixed(1)+'% ricavi';
+    document.getElementById('kpi_ebitda').textContent=ebitda.toLocaleString('it-IT');
+    document.getElementById('kpi_ebitda_pct').textContent=(ebitda/fat*100).toFixed(1)+'% ricavi';
+    if(per){document.getElementById('kpi_per_kpi').textContent=Math.abs(per.val).toLocaleString('it-IT');document.getElementById('kpi_per_pct').textContent=(Math.abs(per.val)/fat*100).toFixed(1)+'% ricavi';}
+    if(mat){document.getElementById('kpi_mat_kpi').textContent=Math.abs(mat.val).toLocaleString('it-IT');document.getElementById('kpi_mat_pct').textContent=(Math.abs(mat.val)/fat*100).toFixed(1)+'% ricavi';}
+  }
+  // bar chart costi
+  renderCostiBars(fat);
+}
+function updateCE(i,raw){
+  const n=parseFloat(raw.replace(/[^\d]/g,''))||0;
+  ceVoci[i].val=ceVoci[i].tipo==='ricavo'?n:-n;
+  renderCE();
+}
+function delCE(i){ceVoci.splice(i,1);renderCE();}
+function addCERow(){ceVoci.push({label:'Nuova voce',val:-0,tipo:'costo'});renderCE();}
+
+function renderCostiBars(fat){
+  const c=document.getElementById('costi-bars'); c.innerHTML='';
+  if(!fat) return;
+  const colors=['#e07070','#e07070','#2a9d8f','#4a90c4','#56b4d3','#8aa4b8','#c8d8ea'];
+  ceVoci.filter(v=>v.tipo==='costo').forEach((v,i)=>{
+    const pct=Math.abs(v.val)/fat*100;
+    const row=document.createElement('div'); row.className='bar-row';
+    row.innerHTML=`
+      <span class="bar-label">${v.label}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(pct*2.2,100).toFixed(0)}%;background:${colors[i]||'#8aa4b8'}"></div></div>
+      <span class="bar-val">${pct.toFixed(1)}%</span>`;
+    c.appendChild(row);
+  });
+}
+
+// ═══ CASHFLOW ═══
+function renderCF(){
+  renderCFList('uscite-list',uscite,'u');
+  renderCFList('incassi-list',incassi,'i');
+  updateCFTotals();
+}
+function renderCFList(cid,data,prefix){
+  const c=document.getElementById(cid); c.innerHTML='';
+  data.forEach((item,i)=>{
+    const isU=prefix==='u';
+    const div=document.createElement('div'); div.className='cf-item';
+    div.innerHTML=`
+      <div class="cf-dot" style="background:${item.color}"></div>
+      <span class="cf-name" contenteditable="true" oninput="${isU?'uscite':'incassi'}[${i}].nome=this.textContent">${item.nome}</span>
+      <span class="cf-date" contenteditable="true" oninput="${isU?'uscite':'incassi'}[${i}].data=this.textContent">${item.data}</span>
+      <span class="cf-amount ${isU?'neg':'pos'}" contenteditable="true" oninput="updateCFVal('${prefix}',${i},this.textContent)">
+        ${isU?'– € '+item.imp.toLocaleString('it-IT'):'+ € '+item.imp.toLocaleString('it-IT')}
+      </span>
+      <button class="del-btn" onclick="delCF('${prefix}',${i})">×</button>`;
+    c.appendChild(div);
+  });
+}
+function updateCFVal(p,i,raw){
+  const n=parseFloat(raw.replace(/[^\d]/g,''))||0;
+  if(p==='u') uscite[i].imp=n; else incassi[i].imp=n;
+  updateCFTotals();
+}
+function delCF(p,i){ if(p==='u') uscite.splice(i,1); else incassi.splice(i,1); renderCF(); }
+function addCF(tipo){
+  if(tipo==='uscite') uscite.push({nome:'Nuova uscita',data:'—',imp:0,color:'#e07070'});
+  else incassi.push({nome:'Nuovo incasso',data:'—',imp:0,color:'#52b788'});
+  renderCF();
+}
+function updateCFTotals(){
+  const tU=uscite.reduce((s,v)=>s+v.imp,0);
+  const tI=incassi.reduce((s,v)=>s+v.imp,0);
+  const netto=tI-tU;
+  document.getElementById('cf_inc_tot').textContent=tI.toLocaleString('it-IT');
+  document.getElementById('cf_usc_tot').textContent=tU.toLocaleString('it-IT');
+  document.getElementById('cf_netto').textContent=Math.abs(netto).toLocaleString('it-IT');
+  const b=document.getElementById('cf_netto_badge');
+  b.textContent=netto>=0?'Flusso positivo':'Flusso negativo';
+  b.className='kpi-badge '+(netto>=0?'up':'down');
+}
+
+// ═══ DEDUZIONI ═══
+function renderDeduzioni(){
+  const c=document.getElementById('ded-chart'); c.innerHTML='';
+  deduzioni.forEach((d,i)=>{
+    const col=d.pct===100?'#52b788':d.pct>=75?'#56b4d3':'#e9a84c';
+    const row=document.createElement('div'); row.className='bar-row';
+    row.innerHTML=`
+      <span class="bar-label" contenteditable="true" oninput="deduzioni[${i}].label=this.textContent">${d.label}</span>
+      <div class="bar-track"><div class="bar-fill" id="df${i}" style="width:${d.pct}%;background:${col}"></div></div>
+      <span class="bar-val" contenteditable="true" oninput="updateDed(${i},this.textContent)">${d.pct}%</span>
+      <button class="del-btn" onclick="delDed(${i})">×</button>`;
+    c.appendChild(row);
+  });
+}
+function updateDed(i,raw){
+  const n=parseFloat(raw)||0; deduzioni[i].pct=n;
+  const el=document.getElementById('df'+i); if(el) el.style.width=n+'%';
+}
+function delDed(i){deduzioni.splice(i,1);renderDeduzioni();}
+function addDeduzione(){deduzioni.push({label:'Nuova voce',pct:100});renderDeduzioni();}
+
+function addScadenza(){
+  const tbody=document.getElementById('scad-tbody');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td contenteditable="true">gg mmm aaaa</td><td contenteditable="true">Descrizione</td><td contenteditable="true">€ 0</td><td contenteditable="true">F24</td><td><button class="del-btn" onclick="this.closest('tr').remove()">×</button></td>`;
+  tbody.appendChild(tr);
+}
+
+// ═══ SIMULATORE ═══
+function calcola(){
+  const fat=+document.getElementById('s_fat').value||0;
+  const per=+document.getElementById('s_per').value||0;
+  const mat=+document.getElementById('s_mat').value||0;
+  const aff=+document.getElementById('s_aff').value||0;
+  const alt=+document.getElementById('s_alt').value||0;
+  const amm=+document.getElementById('s_amm').value||0;
+  const enp=+document.getElementById('s_enp').value||0;
+  const aliq=+document.getElementById('s_reg').value||0;
+  const irapPct=+document.getElementById('s_irap').value||0;
+
+  const costiOp=per+mat+aff+alt;
+  const ebitda=fat-costiOp;
+  const ebit=ebitda-amm;
+  const base=Math.max(0,ebit-enp);
+  const imposta=base*aliq;
+  const irap=irapPct>0?(fat-per-enp)*(irapPct/100):0;
+  const totFisc=imposta+irap+enp;
+  const netto=ebit-totFisc;
+  const regLabel=document.getElementById('s_reg').selectedOptions[0].text;
+
+  document.getElementById('sim-big').textContent='€ '+Math.round(netto).toLocaleString('it-IT');
+
+  const metr=document.getElementById('sim-metrics');
+  metr.innerHTML=`
+    <div class="sim-metric-row"><span class="sim-metric-key">Fatturato</span><span class="sim-metric-val">€ ${fat.toLocaleString('it-IT')}</span></div>
+    <div class="sim-metric-row"><span class="sim-metric-key">EBITDA</span><span class="sim-metric-val pos">€ ${Math.round(ebitda).toLocaleString('it-IT')} (${fat?(ebitda/fat*100).toFixed(1):'0'}%)</span></div>
+    <div class="sim-metric-row"><span class="sim-metric-key">EBIT</span><span class="sim-metric-val pos">€ ${Math.round(ebit).toLocaleString('it-IT')}</span></div>
+    <div class="sim-metric-row"><span class="sim-metric-key">${regLabel}</span><span class="sim-metric-val neg">– € ${Math.round(imposta).toLocaleString('it-IT')}</span></div>
+    ${irapPct>0?`<div class="sim-metric-row"><span class="sim-metric-key">IRAP ${irapPct}%</span><span class="sim-metric-val neg">– € ${Math.round(irap).toLocaleString('it-IT')}</span></div>`:''}
+    <div class="sim-metric-row"><span class="sim-metric-key">ENPAM</span><span class="sim-metric-val neg">– € ${enp.toLocaleString('it-IT')}</span></div>
+    <div class="sim-metric-row"><span class="sim-metric-key">Carico totale</span><span class="sim-metric-val neg">– € ${Math.round(totFisc).toLocaleString('it-IT')} (${fat?(totFisc/fat*100).toFixed(1):'0'}%)</span></div>
+  `;
+
+  // Donut
+  if(fat>0) renderDonut([
+    {label:'Reddito netto',val:Math.max(0,netto),color:'#2a9d8f'},
+    {label:'Imposte & ENPAM',val:Math.max(0,totFisc),color:'#e07070'},
+    {label:'Costi operativi',val:costiOp,color:'#4a90c4'},
+    {label:'Ammortamenti',val:amm,color:'#c8d8ea'},
+  ]);
+}
+
+function renderDonut(slices){
+  const svg=document.getElementById('donut-svg');
+  const leg=document.getElementById('donut-legend');
+  svg.innerHTML=''; leg.innerHTML='';
+  const cx=70,cy=70,r=50,inner=32;
+  const tot=slices.reduce((s,d)=>s+d.val,0); if(!tot) return;
+  let ang=-Math.PI/2;
+  slices.forEach(s=>{
+    const a=s.val/tot*2*Math.PI;
+    const x1=cx+r*Math.cos(ang), y1=cy+r*Math.sin(ang);
+    const x2=cx+r*Math.cos(ang+a), y2=cy+r*Math.sin(ang+a);
+    const xi1=cx+inner*Math.cos(ang), yi1=cy+inner*Math.sin(ang);
+    const xi2=cx+inner*Math.cos(ang+a), yi2=cy+inner*Math.sin(ang+a);
+    const large=a>Math.PI?1:0;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M ${xi1} ${yi1} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} L ${xi2} ${yi2} A ${inner} ${inner} 0 ${large} 0 ${xi1} ${yi1} Z`);
+    path.setAttribute('fill',s.color); path.setAttribute('opacity','0.9');
+    svg.appendChild(path);
+    const item=document.createElement('div'); item.className='legend-item';
+    item.innerHTML=`<div class="legend-dot" style="background:${s.color}"></div><span>${s.label}: <strong>${(s.val/tot*100).toFixed(0)}%</strong></span>`;
+    leg.appendChild(item);
+    ang+=a;
+  });
+  // center text
+  const text=document.createElementNS('http://www.w3.org/2000/svg','text');
+  text.setAttribute('x',cx); text.setAttribute('y',cy-4); text.setAttribute('text-anchor','middle');
+  text.setAttribute('font-size','11'); text.setAttribute('fill','#4a6278'); text.setAttribute('font-family','Outfit'); text.textContent='Composiz.';
+  svg.appendChild(text);
+}
+
+// ═══ SALVA ═══
+function salva(){
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');
+  const p=document.getElementById('periodoInput').value.replace(/\s/g,'-')||'cruscotto';
+  a.href=URL.createObjectURL(blob); a.download='cruscotto-'+p+'.html'; a.click();
+}
+
+init();
+</script>
+</body>
+</html>
